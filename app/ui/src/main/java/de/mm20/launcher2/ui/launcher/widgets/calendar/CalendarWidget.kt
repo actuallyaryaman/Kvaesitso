@@ -119,8 +119,10 @@ fun CalendarWidget(
                         modifier = Modifier.verticalScroll(rememberScrollState())
                     ) {
                         for ((i, date) in availableDates.withIndex()) {
+                            val shapes = MenuDefaults.itemShape(i, availableDates.size)
+                            // Avoid negative corner sizes when the selection spring overshoots.
                             SelectableDropdownMenuItem(
-                                shapes = MenuDefaults.itemShape(i, availableDates.size),
+                                shapes = shapes.copy(selectedShape = shapes.shape),
                                 selected = date == selectedDate,
                                 text = {
                                     Text(
